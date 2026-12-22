@@ -1,57 +1,31 @@
 <div align="center">
 
-<a href="https://github.com/Ho3einX"><img src="assets/hero.svg" width="100%" alt="Ho3einX, the Crimson Ronin" /></a>
+<a href="https://github.com/Ho3einX"><img src="assets/hero.svg" width="100%" alt="CipherX" /></a>
 
-<a href="https://github.com/Ho3einX"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=FF2E4D&center=true&vCenter=true&width=820&lines=%E4%BE%8D+Application+Engineer;Reverse+Engineering+%26+Binary+Analysis;Security+Research+%26+Pentesting;Android+%7C+Windows+%7C+Linux;Build.+Break.+Understand.+Rebuild." alt="Typing tagline" /></a>
+<a href="https://github.com/Ho3einX"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=E01E2B&center=true&vCenter=true&width=820&lines=%E4%BE%8D+Application+Engineer;Reverse+Engineering+%26+Binary+Analysis;Security+Research+%26+Pentesting;Android+%7C+Windows+%7C+Linux;Build.+Break.+Understand.+Rebuild." alt="Typing tagline" /></a>
 
 <p>
-  <img src="https://komarev.com/ghpvc/?username=Ho3einX&style=for-the-badge&color=E1062C&label=PROFILE+VIEWS" alt="Profile views" />
-  <img src="https://img.shields.io/github/followers/Ho3einX?style=for-the-badge&color=8B5CF6&labelColor=0A0710&logo=github&label=FOLLOWERS" alt="Followers" />
-  <img src="https://img.shields.io/badge/REPOS-22%2B-E1062C?style=for-the-badge&labelColor=0A0710&logo=git&logoColor=white" alt="Repositories" />
-  <img src="https://img.shields.io/badge/CODE%20IS%20MY%20KATANA-E1062C?style=for-the-badge&labelColor=0A0710" alt="Code is my katana" />
+  <img src="https://komarev.com/ghpvc/?username=Ho3einX&style=for-the-badge&color=C1121F&label=PROFILE+VIEWS" alt="Profile views" />
+  <img src="https://img.shields.io/github/followers/Ho3einX?style=for-the-badge&color=C1121F&labelColor=0B0B0D&logo=github&label=FOLLOWERS" alt="Followers" />
+  <img src="https://img.shields.io/badge/REPOS-22%2B-C1121F?style=for-the-badge&labelColor=0B0B0D&logo=git&logoColor=white" alt="Repositories" />
+  <img src="https://img.shields.io/badge/CODE%20IS%20MY%20KATANA-C1121F?style=for-the-badge&labelColor=0B0B0D" alt="Code is my katana" />
 </p>
 
 <sub><i>静かに鍛え、正確に斬る。 · Train in silence. Strike with precision.</i></sub>
 
 </div>
 
-<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+<br/>
 
-<p align="center"><img src="assets/section-about.svg" width="100%" alt="The warrior's code" /></p>
+<p align="center"><img src="assets/section-about.svg" width="100%" alt="Who I am" /></p>
 
-<table>
-<tr>
-<td width="58%" valign="top">
+I'm **CipherX**, a software engineer who lives on both sides of the blade: I **build** applications and **break them open** to see how they really work. I move from the application layer down to protocols, binaries and memory, then turn what I learn into clean, typed, documented tools.
 
-I'm a **software engineer** who lives on both sides of the blade: I **build** applications and **break them open** to see how they really work. I move from the application layer down to protocols, binaries and memory, then turn what I learn into clean, typed, documented tools.
-
-```yaml
-ronin:
-  name: Ho3ein
-  alias: CipherX
-  based_in: Iran
-  focus: [application engineering, reverse engineering, security research]
-  platforms: [Android, Windows, Linux]
-  forging_now: [PyEitaa, RubX, DEXFORGE]
-  code: "Build. Break. Understand. Rebuild."
-```
-
-</td>
-<td width="42%" align="center" valign="middle">
-<img src="https://media1.tenor.com/m/Eyu5a5GykrEAAAAd/mugen-samurai-champloo.gif" width="100%" alt="Samurai under the moon" />
-</td>
-</tr>
-</table>
-
-<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
-
-<p align="center"><img src="assets/section-identity.svg" width="100%" alt="Professional identity" /></p>
-
-<table>
+<table width="100%">
 <tr>
 <td width="50%" valign="top">
 
-**🛠️ Engineering**
+**Engineering**
 
 - Senior application engineering
 - Software architecture & clean design
@@ -63,7 +37,7 @@ ronin:
 </td>
 <td width="50%" valign="top">
 
-**🗡️ Research & Security**
+**Research & Security**
 
 - Reverse engineering & binary analysis
 - Protocol & API reverse engineering
@@ -76,9 +50,21 @@ ronin:
 </tr>
 </table>
 
-<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+```yaml
+cipherx:
+  name: Ho3ein
+  based_in: Iran
+  focus: [application engineering, reverse engineering, security research]
+  platforms: [Android, Windows, Linux]
+  forging_now: [PyEitaa, RubX, DEXFORGE]
+  code: "Build. Break. Understand. Rebuild."
+```
 
-<p align="center"><img src="assets/section-arsenal.svg" width="100%" alt="Technical arsenal" /></p>
+<p align="center"><img src="assets/scene-ronin.svg" width="100%" alt="The way of the code" /></p>
+
+<br/>
+
+<p align="center"><img src="assets/section-arsenal.svg" width="100%" alt="Arsenal" /></p>
 
 <div align="center">
 <table>
@@ -90,47 +76,35 @@ ronin:
 </table>
 
 
-**🔪 Reverse engineering & security toolkit**
-
-
-<img src="https://img.shields.io/badge/Ghidra-140A12?style=for-the-badge&logo=gnometerminal&logoColor=FF2E4D" alt="Ghidra" /> <img src="https://img.shields.io/badge/x64dbg-140A12?style=for-the-badge&logo=windows&logoColor=FF2E4D" alt="x64dbg" /> <img src="https://img.shields.io/badge/jadx-140A12?style=for-the-badge&logo=android&logoColor=3DDC84" alt="jadx" /> <img src="https://img.shields.io/badge/apktool-140A12?style=for-the-badge&logo=android&logoColor=3DDC84" alt="apktool" /> <img src="https://img.shields.io/badge/Frida-140A12?style=for-the-badge&logo=hackthebox&logoColor=8B5CF6" alt="Frida" /> <img src="https://img.shields.io/badge/Burp%20Suite-140A12?style=for-the-badge&logo=burpsuite&logoColor=FF6633" alt="Burp Suite" /> <img src="https://img.shields.io/badge/Wireshark-140A12?style=for-the-badge&logo=wireshark&logoColor=1679A7" alt="Wireshark" /> <img src="https://img.shields.io/badge/Assembly%20x86/x64-140A12?style=for-the-badge&logo=assemblyscript&logoColor=FF2E4D" alt="Assembly x86/x64" /> <img src="https://img.shields.io/badge/Nmap-140A12?style=for-the-badge&logo=kalilinux&logoColor=8B5CF6" alt="Nmap" /> <img src="https://img.shields.io/badge/OWASP-140A12?style=for-the-badge&logo=owasp&logoColor=FF2E4D" alt="OWASP" />
+<img src="https://img.shields.io/badge/Ghidra-0B0B0D?style=for-the-badge&logo=gnometerminal&logoColor=E01E2B" alt="Ghidra" /> <img src="https://img.shields.io/badge/x64dbg-0B0B0D?style=for-the-badge&logo=windows&logoColor=E01E2B" alt="x64dbg" /> <img src="https://img.shields.io/badge/jadx-0B0B0D?style=for-the-badge&logo=android&logoColor=E01E2B" alt="jadx" /> <img src="https://img.shields.io/badge/apktool-0B0B0D?style=for-the-badge&logo=android&logoColor=E01E2B" alt="apktool" /> <img src="https://img.shields.io/badge/Frida-0B0B0D?style=for-the-badge&logo=hackthebox&logoColor=E01E2B" alt="Frida" /> <img src="https://img.shields.io/badge/Burp%20Suite-0B0B0D?style=for-the-badge&logo=burpsuite&logoColor=E01E2B" alt="Burp Suite" /> <img src="https://img.shields.io/badge/Wireshark-0B0B0D?style=for-the-badge&logo=wireshark&logoColor=E01E2B" alt="Wireshark" /> <img src="https://img.shields.io/badge/Assembly%20x86/x64-0B0B0D?style=for-the-badge&logo=assemblyscript&logoColor=E01E2B" alt="Assembly x86/x64" /> <img src="https://img.shields.io/badge/Nmap-0B0B0D?style=for-the-badge&logo=kalilinux&logoColor=E01E2B" alt="Nmap" /> <img src="https://img.shields.io/badge/OWASP-0B0B0D?style=for-the-badge&logo=owasp&logoColor=E01E2B" alt="OWASP" />
 </div>
 
-<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+<br/>
 
-<p align="center"><img src="assets/section-expertise.svg" width="100%" alt="Reverse engineering and security expertise" /></p>
-
-<table>
-<tr>
-<td width="62%" valign="top">
+<p align="center"><img src="assets/section-expertise.svg" width="100%" alt="Expertise" /></p>
 
 | Domain | Focus |
 |:--|:--|
-| 🧬 **Binary analysis** | Native binaries · Windows PE internals · static & dynamic analysis |
-| ⚙️ **Low level** | x86 / x64 assembly · memory analysis · debugging |
-| 🔓 **Reverse engineering** | Ghidra · x64dbg · binary patching · app modification |
-| 📱 **Mobile research** | APK reversing · Smali · Android internals · protocol recovery |
-| 🌐 **Application security** | Web pentesting · vulnerability research · secure architecture |
-| 🎮 **Game research** | Game internals · anti debug & anti tamper concepts |
+| **Binary analysis** | Native binaries · Windows PE internals · static & dynamic analysis |
+| **Low level** | x86 / x64 assembly · memory analysis · debugging |
+| **Reverse engineering** | Ghidra · x64dbg · binary patching · app modification |
+| **Mobile research** | APK reversing · Smali · Android internals · protocol recovery |
+| **Application security** | Web pentesting · vulnerability research · secure architecture |
+| **Game research** | Game internals · anti debug & anti tamper concepts |
 
 
-</td>
-<td width="38%" align="center" valign="middle">
-<img src="https://media1.tenor.com/m/E-O1qD0rZiQAAAAC/kenshin.gif" width="100%" alt="Kenshin drawing his sword" />
-</td>
-</tr>
-</table>
+<p align="center"><img src="assets/scene-jin.svg" width="100%" alt="Forged in silence" /></p>
 
-<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+<br/>
 
 <p align="center"><img src="assets/section-projects.svg" width="100%" alt="The forge" /></p>
 
 <div align="center">
-<a href="https://github.com/Ho3einX/PyEitaa"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Ho3einX&repo=PyEitaa&theme=dark&hide_border=true&bg_color=0A0710&title_color=FF2E4D&icon_color=8B5CF6&text_color=ECEAF4" alt="PyEitaa" /></a>
-<a href="https://github.com/Ho3einX/RubX"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Ho3einX&repo=RubX&theme=dark&hide_border=true&bg_color=0A0710&title_color=8B5CF6&icon_color=FF2E4D&text_color=ECEAF4" alt="RubX" /></a>
+<a href="https://github.com/Ho3einX/PyEitaa"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Ho3einX&repo=PyEitaa&theme=dark&hide_border=true&bg_color=0B0B0D&title_color=F2EFE8&icon_color=E01E2B&text_color=D8D4CC" alt="PyEitaa" /></a>
+<a href="https://github.com/Ho3einX/RubX"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Ho3einX&repo=RubX&theme=dark&hide_border=true&bg_color=0B0B0D&title_color=F2EFE8&icon_color=E01E2B&text_color=D8D4CC" alt="RubX" /></a>
 <br/>
-<a href="https://github.com/Ho3einX/DEXFORGE"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Ho3einX&repo=DEXFORGE&theme=dark&hide_border=true&bg_color=0A0710&title_color=8B5CF6&icon_color=FF2E4D&text_color=ECEAF4" alt="DEXFORGE" /></a>
-<a href="https://github.com/Ho3einX/Wepod"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Ho3einX&repo=Wepod&theme=dark&hide_border=true&bg_color=0A0710&title_color=FF2E4D&icon_color=8B5CF6&text_color=ECEAF4" alt="Wepod" /></a>
+<a href="https://github.com/Ho3einX/DEXFORGE"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Ho3einX&repo=DEXFORGE&theme=dark&hide_border=true&bg_color=0B0B0D&title_color=F2EFE8&icon_color=E01E2B&text_color=D8D4CC" alt="DEXFORGE" /></a>
+<a href="https://github.com/Ho3einX/Wepod"><img width="49%" src="https://github-readme-stats.vercel.app/api/pin/?username=Ho3einX&repo=Wepod&theme=dark&hide_border=true&bg_color=0B0B0D&title_color=F2EFE8&icon_color=E01E2B&text_color=D8D4CC" alt="Wepod" /></a>
 </div>
 
 
@@ -193,42 +167,35 @@ ronin:
 </details>
 <br/>
 
-<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
-
-<p align="center"><img src="assets/section-stats.svg" width="100%" alt="Battle record" /></p>
+<p align="center"><img src="assets/section-stats.svg" width="100%" alt="Record" /></p>
 
 <div align="center">
-<img src="https://media1.tenor.com/m/5Celn-ccD-oAAAAC/anime-sword.gif" width="100%" alt="Sword duel" />
-<br/><br/>
 
-<a href="https://github.com/Ho3einX"><img height="175" src="https://github-readme-stats.vercel.app/api?username=Ho3einX&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github&bg_color=0A0710&title_color=FF2E4D&icon_color=8B5CF6&text_color=ECEAF4&ring_color=FF2E4D" alt="GitHub stats" /></a>
+<a href="https://github.com/Ho3einX"><img height="175" src="https://github-readme-stats.vercel.app/api?username=Ho3einX&show_icons=true&hide_border=true&include_all_commits=true&count_private=true&rank_icon=github&bg_color=0B0B0D&title_color=E01E2B&icon_color=F2EFE8&text_color=D8D4CC&ring_color=E01E2B" alt="GitHub stats" /></a>
 
-<a href="https://github.com/Ho3einX"><img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ho3einX&layout=compact&hide_border=true&langs_count=8&bg_color=0A0710&title_color=FF2E4D&text_color=ECEAF4" alt="Top languages" /></a>
+<a href="https://github.com/Ho3einX"><img height="175" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ho3einX&layout=compact&hide_border=true&langs_count=8&bg_color=0B0B0D&title_color=E01E2B&text_color=D8D4CC" alt="Top languages" /></a>
 <br/>
 
-<img width="70%" src="https://streak-stats.demolab.com?user=Ho3einX&hide_border=true&background=0A0710&ring=FF2E4D&fire=8B5CF6&currStreakLabel=FF2E4D&sideLabels=ECEAF4&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=9A93AD&stroke=2A1520" alt="Contribution streak" />
-
+<img width="70%" src="https://streak-stats.demolab.com?user=Ho3einX&hide_border=true&background=0B0B0D&ring=E01E2B&fire=E01E2B&currStreakLabel=E01E2B&sideLabels=D8D4CC&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=9A93AD&stroke=2A1520" alt="Contribution streak" />
 </div>
 
-<p align="center"><img src="assets/divider.svg" width="100%" alt="" /></p>
+<br/>
 
-<p align="center"><img src="assets/section-contact.svg" width="100%" alt="Summon the ronin" /></p>
+<p align="center"><img src="assets/section-contact.svg" width="100%" alt="Contact" /></p>
 
 <div align="center">
-<img src="https://media1.tenor.com/m/QFnwijPpykgAAAAC/vjb.gif" width="420" alt="Afro Samurai" />
-<br/><br/>
 
-<a href="https://github.com/Ho3einX"><img src="https://img.shields.io/badge/GitHub-Ho3einX-0A0710?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
+<a href="https://github.com/Ho3einX"><img src="https://img.shields.io/badge/GitHub-Ho3einX-0B0B0D?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
 
-<a href="mailto:cipherho3einx@gmail.com"><img src="https://img.shields.io/badge/Email-cipherho3einx-0A0710?style=for-the-badge&logo=gmail&logoColor=FF2E4D" alt="Email" /></a>
+<a href="mailto:cipherho3einx@gmail.com"><img src="https://img.shields.io/badge/Email-cipherho3einx-0B0B0D?style=for-the-badge&logo=gmail&logoColor=E01E2B" alt="Email" /></a>
 
-<a href="https://t.me/MrYuXu"><img src="https://img.shields.io/badge/Telegram-MrYuXu-0A0710?style=for-the-badge&logo=telegram&logoColor=8B5CF6" alt="Telegram" /></a>
+<a href="https://t.me/MrYuXu"><img src="https://img.shields.io/badge/Telegram-MrYuXu-0B0B0D?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
 
 <br/><br/>
 <sub>Open to collaboration on SDKs, reverse engineering research and security reviews.</sub>
 </div>
 
 
-<p align="center"><img src="assets/footer.svg" width="100%" alt="一刀両断" /></p>
+<p align="center"><img src="assets/scene-shadow.svg" width="100%" alt="CipherX" /></p>
 
 <p align="center"><sub>CODE WITH DISCIPLINE · RESEARCH WITH CURIOSITY · BUILD WITH PRECISION</sub></p>

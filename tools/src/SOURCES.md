@@ -1,0 +1,13 @@
+Sources
+=======
+
+Stills (4K wallpapers, Ghost of Tsushima, Sucker Punch Productions / Sony Interactive Entertainment; fan wallpapers via wallpaperfeed.com):
+
+* katana.webp: "Katana Through the Clouds", 3840x2160, https://wallpaperfeed.com/wallpaper/2175-katana-through-the-clouds
+* masked-ronin.webp: "Masked Ronin", 3840x1630, https://wallpaperfeed.com/wallpaper/4339-masked-ronin-ghost-of-tsushima
+* jin-red-leaves.webp: "Samurai Ronin Blade Digital Art", 5120x2143, https://wallpaperfeed.com/wallpaper/2224-samurai-ronin-blade-digital-art
+* shadow-ronin.webp: "Shadow Ronin", 4796x2698, https://wallpaperfeed.com/wallpaper/3200-shadow-ronin-a-samurais-dark-legacy
+
+Fonts (SIL Open Font License, Google Fonts): Shojumaru, Cantarell, Yuji Boku (subset).
+
+Rebuild: pip install pillow fonttools brotli, then python tools/make_assets.py and python tools/make_readme.py
