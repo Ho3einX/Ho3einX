@@ -21,8 +21,11 @@ YUJI = os.path.join(SRC, "YujiBoku.ttf")
 
 RED = H + "E01E2B"
 RED_D = H + "8E0E18"
+VIO = H + "7C3AED"
+VIO_L = H + "A78BFA"
+VIO_D = H + "2E1065"
 INK = H + "0B0B0D"
-CARD = H + "121216"
+CARD = H + "131018"
 LINE = H + "2A2A31"
 PAPER = H + "F2EFE8"
 TEXT = H + "D8D4CC"
@@ -97,32 +100,36 @@ def frame(w, h, r=26, glow_at=(0.82, 0.3)):
         '<stop offset="1" stop-color="' + INK + '"/></linearGradient>'
         '<radialGradient id="rg" cx="%.2f" cy="%.2f" r=".55"><stop offset="0" stop-color="%s" stop-opacity=".38"/>'
         '<stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>' % (gx, gy, RED, RED) +
+        '<radialGradient id="vg" cx="%.2f" cy="%.2f" r=".6"><stop offset="0" stop-color="%s" stop-opacity=".42"/>'
+        '<stop offset="1" stop-color="%s" stop-opacity="0"/></radialGradient>' % (1 - gx, 1 - gy * .3, VIO, VIO) +
         '<linearGradient id="sh" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="' + PAPER + '" stop-opacity="0"/>'
         '<stop offset=".5" stop-color="' + PAPER + '" stop-opacity=".07"/><stop offset="1" stop-color="' + PAPER + '" stop-opacity="0"/></linearGradient>'
         '<pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="' + PAPER + '" stroke-opacity=".05"/></pattern>'
         '<clipPath id="cl"><rect x="4" y="4" width="%d" height="%d" rx="%d"/></clipPath></defs>' % (w - 8, h - 8, r) +
         '<rect x="4" y="4" width="%d" height="%d" rx="%d" fill="%sbg)"/>' % (w - 8, h - 8, r, u) +
         '<g clip-path="%scl)"><rect width="%d" height="%d" fill="%sgrid)"/>' % (u, w, h, u) +
-        '<rect class="glow" width="%d" height="%d" fill="%srg)"/>' % (w, h, u) +
+        '<rect width="%d" height="%d" fill="%svg)"/>' % (w, h, u) +
+        '<rect class="glow" width="%d" height="%d" fill="%srg)" opacity=".7"/>' % (w, h, u) +
         '<rect class="shine" x="0" y="0" width="%d" height="%d" fill="%ssh)" transform="skewX(-18)"/></g>' % (w // 3, h, u) +
-        '<rect x="4.5" y="4.5" width="%d" height="%d" rx="%d" fill="none" stroke="%s" stroke-width="1.2"/>' % (w - 9, h - 9, r, LINE) +
-        '<rect class="sweep" x="4.5" y="4.5" width="%d" height="%d" rx="%d" fill="none" stroke="%s" stroke-width="2.2" stroke-linecap="round"/>' % (w - 9, h - 9, r, RED)
+        '<rect x="4.5" y="4.5" width="%d" height="%d" rx="%d" fill="none" stroke="%s" stroke-opacity=".9" stroke-width="1"/>' % (w - 9, h - 9, r, H + "241B30") +
+        ''
     )
 
 
-def tag(x, y, label, delay=0.0, cls="up"):
+def tag(x, y, label, delay=0.0, cls="up", col=None):
+    col = col or VIO_L
     tw = text_width(label, 15) + 28
     return ('<g class="%s" style="animation-delay:%.2fs"><rect x="%d" y="%d" width="%.0f" height="30" rx="15" fill="%s" fill-opacity=".14" stroke="%s" stroke-opacity=".55"/>'
             '<circle class="pulse" cx="%d" cy="%d" r="4" fill="%s"/>'
             '<text class="b" x="%d" y="%d" font-size="15" letter-spacing="1.6" style="fill:%s">%s</text></g>'
-            % (cls, delay, x, y, tw + 14, RED, RED, x + 16, y + 15, RED, x + 28, y + 20, RED, esc(label)))
+            % (cls, delay, x, y, tw + 14, VIO, VIO, x + 16, y + 15, RED, x + 28, y + 20, col, esc(label)))
 
 
 def chip(x, y, label, delay, size=15):
     tw = text_width(label, size) + 26
     return ('<g class="up" style="animation-delay:%.2fs"><rect x="%.0f" y="%d" width="%.0f" height="%d" rx="%d" fill="%s" stroke="%s"/>'
             '<text class="b" x="%.0f" y="%d" font-size="%d">%s</text></g>'
-            % (delay, x, y, tw, size + 17, (size + 17) // 2, H + "1B1B21", LINE, x + 13, y + size + 6, size, esc(label)), tw)
+            % (delay, x, y, tw, size + 17, (size + 17) // 2, H + "1D1628", H + "3B2A55", x + 13, y + size + 6, size, esc(label)), tw)
 
 
 def write(name, w, h, fonts_text, body, extra_css=""):
@@ -163,15 +170,16 @@ def about():
         x = 64 + c * 430
         d0 = 1.0 + c * .25
         body.append('<g class="up" style="animation-delay:%.2fs"><rect x="%d" y="%d" width="4" height="22" rx="2" fill="%s"/>'
-                    '<text class="t" x="%d" y="%d" font-size="21" letter-spacing="1.5">%s</text></g>' % (d0, x, y - 19, RED, x + 16, y, esc(head)))
+                    '<text class="t" x="%d" y="%d" font-size="21" letter-spacing="1.5">%s</text></g>' % (d0, x, y - 19, (RED, VIO)[c], x + 16, y, esc(head)))
         can += head
         for j, item in enumerate(items):
             yy = y + 40 + j * 35
             body.append('<g class="up" style="animation-delay:%.2fs"><path d="M%d %d l7 -6 l7 6 l-7 6z" fill="%s"/>'
                         '<text class="b" x="%d" y="%d" font-size="19">%s</text></g>'
-                        % (d0 + .15 + j * .1, x + 2, yy - 6, RED, x + 24, yy, esc(item)))
+                        % (d0 + .15 + j * .1, x + 2, yy - 6, (RED, VIO_L)[c], x + 24, yy, esc(item)))
             can += item
-    moon = '<circle class="glow" cx="1330" cy="300" r="220" fill="%s" fill-opacity=".22"/><circle cx="1330" cy="300" r="220" fill="none" stroke="%s" stroke-opacity=".35"/>' % (RED, RED)
+    moon = ('<defs><linearGradient id="mn" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="%s"/><stop offset="1" stop-color="%s"/></linearGradient></defs>'
+            '<circle class="glow" cx="1330" cy="300" r="220" fill="url(\x23mn)" fill-opacity=".45"/><circle cx="1330" cy="300" r="220" fill="none" stroke="%s" stroke-opacity=".4"/>' % (RED, VIO, VIO_L))
     pcss, pshapes = particles(22, w, h, 7, RED, (3, 6), (9, 16), (-260, -120), cls="lf", leaf=True)
     art = '<g clip-path="url(\x23cl)">%s<g class="float"><image href="%s" x="%.0f" y="%d" width="%.0f" height="600"/></g>%s</g>' % (moon, img, 1600 - iw + 30, 40, iw, pshapes)
     write("card-about.svg", w, h, ("CipherX" + can.upper(), can + "WHO I AM", "侍"), art + "".join(body), pcss)
@@ -204,7 +212,7 @@ def terminal():
         vcol = H + "FFD27A" if v.startswith('"') else (H + "8FD3FF" if v.startswith("[") else PAPER)
         body.append('<text class="b" x="36" y="%d" font-size="16" style="fill:%s">%d</text>' % (y, MUTED, i + 1))
         body.append('<text class="b" x="70" y="%d" font-size="22" xml:space="preserve" clip-path="url(\x23c%d)"><tspan style="fill:%s">%s</tspan><tspan style="fill:%s">%s</tspan><tspan style="fill:%s">%s</tspan></text>'
-                    % (y, i, RED, esc(k), MUTED, esc(sep), vcol, esc(v)))
+                    % (y, i, VIO_L if i else RED, esc(k), MUTED, esc(sep), vcol, esc(v)))
         y += 38
     body.append('<rect class="caret" x="70" y="%d" width="12" height="24" fill="%s"/>' % (y - 24, RED))
     write("card-terminal.svg", w, h, ("x", text + "0123456789", ""), "".join(body), "".join(css))
@@ -232,15 +240,13 @@ def expertise():
         yuji += kan
         lines = wrap(desc, 19, tw - 56)
         t = ['<g class="up" style="animation-delay:%.2fs">' % d,
-             '<rect x="%d" y="%d" width="%d" height="%d" rx="18" fill="%s" fill-opacity=".86" stroke="%s"/>' % (x, y, tw, th, H + "15151A", LINE),
-             '<rect x="%d" y="%d" width="56" height="4" rx="2" fill="%s"/>' % (x + 28, y + 26, RED),
-             '<text class="k" x="%d" y="%d" font-size="74" text-anchor="end" style="fill:%s;fill-opacity:.13">%s</text>' % (x + tw - 22, y + 92, RED, kan),
+             '<rect x="%d" y="%d" width="%d" height="%d" rx="18" fill="%s" fill-opacity=".86" stroke="%s"/>' % (x, y, tw, th, H + "16121D", H + "2A2036"),
+             '<rect x="%d" y="%d" width="56" height="4" rx="2" fill="%s"/>' % (x + 28, y + 26, (RED, VIO)[i % 2]),
+             '<text class="k" x="%d" y="%d" font-size="74" text-anchor="end" style="fill:%s;fill-opacity:.22">%s</text>' % (x + tw - 22, y + 92, (RED, VIO_L)[i % 2], kan),
              '<text class="b" x="%d" y="%d" font-size="15" letter-spacing="2" style="fill:%s">0%d</text>' % (x + 28, y + 62, MUTED, i + 1),
              '<text class="t" x="%d" y="%d" font-size="27">%s</text>' % (x + 28, y + 104, esc(title))]
         for j, line in enumerate(lines):
             t.append('<text class="b" x="%d" y="%d" font-size="19" style="fill:%s">%s</text>' % (x + 28, y + 146 + j * 29, TEXT, esc(line)))
-        t.append('<rect class="sweep" x="%d" y="%d" width="%d" height="%d" rx="18" fill="none" stroke="%s" stroke-opacity=".7" style="animation-delay:-%.1fs;stroke-dasharray:140 %d;animation-duration:5s"/>'
-                 % (x, y, tw, th, RED, i * .8, 2 * (tw + th) - 140))
         t.append("</g>")
         body.append("".join(t))
     write("card-expertise.svg", w, h, (sho, can + "0123456789", yuji), "".join(body))
@@ -303,7 +309,7 @@ KANJI = ["道", "技", "忍", "武"]
 
 def group_card(i, title, sub):
     w, h = 1600, 150
-    body = ['<text class="k up" x="70" y="108" font-size="78" style="fill:%s">%s</text>' % (RED, KANJI[i]),
+    body = ['<text class="k up" x="70" y="108" font-size="78" style="fill:%s">%s</text>' % ((RED, VIO_L)[i % 2], KANJI[i]),
             '<text class="b up" x="180" y="58" font-size="15" letter-spacing="3" style="fill:%s;animation-delay:.1s">0%d / 04</text>' % (MUTED, i + 1),
             '<text class="t up" x="180" y="98" font-size="34" style="animation-delay:.2s">%s</text>' % esc(title),
             '<text class="b up" x="180" y="128" font-size="18" style="fill:%s;animation-delay:.3s">%s</text>' % (MUTED, esc(sub))]
@@ -317,7 +323,7 @@ def project_card(slug, name, desc, stack, cmd, seed):
     body = ['<text class="t up" x="40" y="74" font-size="32">%s</text>' % esc(name),
             '<g class="up" style="animation-delay:.1s"><circle cx="%d" cy="62" r="5" fill="%s"/><circle class="pulse" cx="%d" cy="62" r="4" fill="none" stroke="%s"/></g>'
             % (w - 54, RED, w - 54, RED),
-            '<path class="up" d="M%d 50 l12 12 l-12 12" fill="none" stroke="%s" stroke-width="2.4" style="animation-delay:.15s"/>' % (w - 88, MUTED)]
+            '<path class="up" d="M%d 50 l12 12 l-12 12" fill="none" stroke="%s" stroke-width="2.4" style="animation-delay:.15s"/>' % (w - 88, VIO_L)]
     for j, line in enumerate(lines[:3]):
         body.append('<text class="b up" x="40" y="%d" font-size="19" style="animation-delay:%.2fs">%s</text>' % (114 + j * 29, .2 + j * .1, esc(line)))
     x = 40
@@ -338,9 +344,9 @@ def project_card(slug, name, desc, stack, cmd, seed):
 def contact():
     w, h = 1600, 420
     img, iw = cutout("shadow", 400)
-    rows = [("GitHub", "github.com/Ho3einX"), ("Email", "cipherho3einx@gmail.com"), ("Telegram", "@MrYuXu")]
-    body = ['<g clip-path="url(\x23cl)"><circle class="glow" cx="1330" cy="230" r="190" fill="%s" fill-opacity=".2"/>'
-            '<g class="float"><image href="%s" x="%.0f" y="20" width="%.0f" height="400"/></g></g>' % (RED, img, w - iw - 60, iw),
+    rows = [("GitHub", "github.com/Ho3einX"), ("Email", "cipherho3einx@gmail.com"), ("Telegram", "@OrSaku")]
+    body = ['<g clip-path="url(\x23cl)"><circle class="glow" cx="1330" cy="230" r="190" fill="%s" fill-opacity=".35"/>'
+            '<g class="float"><image href="%s" x="%.0f" y="20" width="%.0f" height="400"/></g></g>' % (VIO, img, w - iw - 60, iw),
             tag(64, 50, "CONTACT"),
             '<text class="t up" x="64" y="146" font-size="46" style="animation-delay:.1s">Let\'s build something sharp</text>',
             '<text class="b up" x="64" y="186" font-size="21" style="fill:%s;animation-delay:.2s">Open to collaboration on SDKs, reverse engineering research and security reviews.</text>' % MUTED]
@@ -351,7 +357,7 @@ def contact():
         body.append('<g class="up" style="animation-delay:%.2fs"><rect x="%d" y="238" width="310" height="104" rx="18" fill="%s" stroke="%s"/>'
                     '<text class="b" x="%d" y="276" font-size="15" letter-spacing="2" style="fill:%s">%s</text>'
                     '<text class="b" x="%d" y="314" font-size="20" style="fill:%s">%s</text></g>'
-                    % (.35 + i * .15, x, H + "15151A", LINE, x + 24, RED, k.upper(), x + 24, PAPER, esc(v)))
+                    % (.35 + i * .15, x, H + "16121D", H + "2A2036", x + 24, (RED, VIO_L, RED)[i], k.upper(), x + 24, PAPER, esc(v)))
     write("card-contact.svg", w, h, ("Let's build something sharp", can + can.upper(), ""), "".join(body))
 
 
