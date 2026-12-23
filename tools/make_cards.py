@@ -31,6 +31,8 @@ PAPER = H + "F2EFE8"
 TEXT = H + "D8D4CC"
 MUTED = H + "8D8891"
 
+STILL = "*{animation:none!important}.up,.ik,.pt{opacity:1!important;transform:none!important}"
+
 _measure = {}
 
 
@@ -133,14 +135,14 @@ def chip(x, y, label, delay, size=15):
             % (delay, x, y, tw, size + 17, (size + 17) // 2, "none", H + "8D8891\" stroke-opacity=\".45", x + 13, y + size + 6, size, esc(label)), tw)
 
 
-def write(name, w, h, fonts_text, body, extra_css=""):
+def write(name, w, h, fonts_text, body, extra_css="", animate=False):
     t_sho, t_can, t_yuji = fonts_text
     fonts = font_face("Sho", SHO, t_sho) + font_face("Can", CAN, t_can)
     if t_yuji:
         fonts += font_face("Yuji", YUJI, t_yuji)
     svg = ('<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="%d" height="%d" '
            'viewBox="0 0 %d %d" role="img"><style>%s%s%s</style>%s%s</svg>'
-           % (w, h, w, h, fonts, base_css(w, h), extra_css, frame(w, h), body))
+           % (w, h, w, h, fonts, base_css(w, h), extra_css + ("" if animate else STILL), frame(w, h), body))
     with open(os.path.join(OUT, name), "w", encoding="utf-8") as f:
         f.write(svg)
     print("%-26s %6d KB" % (name, len(svg) // 1024))
@@ -180,7 +182,7 @@ def about():
                         % (d0 + .15 + j * .1, x + 2, yy - 6, (RED, VIO_L)[c], x + 24, yy, esc(item)))
             can += item
     moon = enso(1330, 300, 220, RED)
-    pcss, pshapes = particles(22, w, h, 7, RED, (3, 6), (9, 16), (-260, -120), cls="lf", leaf=True)
+    pcss, pshapes = "", ""
     art = '<g clip-path="url(\x23cl)">%s<g class="float"><image href="%s" x="%.0f" y="%d" width="%.0f" height="600"/></g>%s</g>' % (moon, img, 1600 - iw + 30, 40, iw, pshapes)
     write("card-about.svg", w, h, ("CipherX" + can.upper(), can + "WHO I AM", "侍"), art + "".join(body), pcss)
 
@@ -211,10 +213,9 @@ def terminal():
                        ";".join(str(int(text_width(full[:k], 22) * 1.08 + 4)) for k in range(0, n)) + ";%d" % int(text_width(full, 22) * 1.08 + 40)))
         vcol = H + "FFD27A" if v.startswith('"') else (H + "8FD3FF" if v.startswith("[") else PAPER)
         body.append('<text class="b" x="36" y="%d" font-size="16" style="fill:%s">%d</text>' % (y, MUTED, i + 1))
-        body.append('<text class="b" x="70" y="%d" font-size="22" xml:space="preserve" clip-path="url(\x23c%d)"><tspan style="fill:%s">%s</tspan><tspan style="fill:%s">%s</tspan><tspan style="fill:%s">%s</tspan></text>'
+        body.append('<text class="b" x="70" y="%d" font-size="22" xml:space="preserve" data-l="%d"><tspan style="fill:%s">%s</tspan><tspan style="fill:%s">%s</tspan><tspan style="fill:%s">%s</tspan></text>'
                     % (y, i, VIO_L if i else RED, esc(k), MUTED, esc(sep), vcol, esc(v)))
         y += 38
-    body.append('<rect class="caret" x="70" y="%d" width="12" height="24" fill="%s"/>' % (y - 24, RED))
     write("card-terminal.svg", w, h, ("x", text + "0123456789", ""), "".join(body), "".join(css))
 
 
@@ -313,7 +314,7 @@ def group_card(i, title, sub):
             '<text class="b up" x="180" y="44" font-size="15" letter-spacing="3" style="fill:%s;animation-delay:.1s">0%d / 04</text>' % (MUTED, i + 1),
             ink(200, 98, title, 30, 50 + i, .2),
             '<text class="b up" x="180" y="138" font-size="18" style="fill:%s;animation-delay:.3s">%s</text>' % (MUTED, esc(sub))]
-    write("card-group-%d.svg" % (i + 1), w, h, (title, sub + "0123456789/ ", KANJI[i]), "".join(body))
+    write("card-group-%d.svg" % (i + 1), w, h, (title, sub + "0123456789/ ", KANJI[i]), "".join(body), animate=True)
 
 
 def project_card(slug, name, desc, stack, cmd, seed):
