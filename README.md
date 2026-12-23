@@ -114,7 +114,7 @@ cipherx:
 
 <table width="100%">
 <tr><th align="left">Project</th><th align="left">What it does</th><th align="left">Stack</th></tr>
-<tr><td><a href="https://github.com/Ho3einX/PyEitaa"><b>PyEitaa</b></a></td><td>Python framework for the Eitaa messenger: login, sessions, events, 440+ raw methods</td><td><code>Python</code> <code>asyncio</code> <code>MTProto TL</code></td></tr>
+<tr><td><a href="https://github.com/Ho3einX/PyEitaa"><b>PyEitaa</b></a><br/><a href="https://pypi.org/project/eitaax/"><img src="https://img.shields.io/pypi/v/eitaax?style=flat-square&color=C1121F&labelColor=0B0B0D&label=pypi" alt="PyPI" /></a></td><td>Python framework for the Eitaa messenger: login, sessions, events, 440+ raw methods. <code>pip install eitaax</code></td><td><code>Python</code> <code>asyncio</code> <code>MTProto TL</code></td></tr>
 <tr><td><a href="https://github.com/Ho3einX/RubX"><b>RubX</b></a></td><td>Fully typed async framework for Rubika: user API, Bot API and Rubino</td><td><code>Python</code> <code>asyncio</code> <code>typed</code></td></tr>
 <tr><td><a href="https://github.com/Ho3einX/RubX-UserBot"><b>RubX-UserBot</b></a></td><td>Modular, plugin based Rubika userbot built on RubX</td><td><code>Python</code> <code>plugins</code> <code>SQLite</code></td></tr>
 <tr><td><a href="https://github.com/Ho3einX/HaikX"><b>HaikX</b></a></td><td>Telegram self bot with plugins, AI commands and backups</td><td><code>Python</code> <code>Telegram</code></td></tr>
@@ -177,6 +177,8 @@ cipherx:
 <br/>
 
 <img width="70%" src="https://streak-stats.demolab.com?user=Ho3einX&hide_border=true&background=0B0B0D&ring=E01E2B&fire=E01E2B&currStreakLabel=E01E2B&sideLabels=D8D4CC&currStreakNum=FFFFFF&sideNums=FFFFFF&dates=9A93AD&stroke=2A1520" alt="Contribution streak" />
+<br/><br/>
+<img width="100%" src="https://raw.githubusercontent.com/Ho3einX/Ho3einX/output/snake-dark.svg" alt="Contribution snake" />
 </div>
 
 <br/>
