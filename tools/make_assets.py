@@ -250,7 +250,7 @@ def section(key, title, kanji, sub, seed):
     body += ('<text class="ik" x="78" y="86" font-family="Sho,serif" font-size="46" fill="%s">%s</text>' % (INK, title))
     body += ('<text x="%d" y="88" font-family="Yuji,serif" font-size="46" fill="%s">%s</text>' % (bw + 80, RED2, kanji))
     body += ('<text x="%d" y="88" font-family="Can,sans-serif" font-size="20" letter-spacing="4" fill="%s">%s</text>'
-             % (bw + 80 + 60 * len(kanji), MUTED, sub))
+             % (bw + 80 + 60 * len(kanji), MUTED, sub.replace("&", "&amp;")))
     write("section-%s.svg" % key, w, h, style, body)
 
 
