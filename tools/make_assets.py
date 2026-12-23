@@ -252,6 +252,7 @@ def scene(name, src, title, sub, kanji, seed, leaves=True, crop=(21, 9), align="
 
 
 def section(key, title, kanji, sub, seed):
+    from coderain import strip
     w, h = 1600, 150
     fonts = (font_face("Sho", os.path.join(SRC, "Shojumaru.ttf"), title) +
              font_face("Can", os.path.join(SRC, "Cantarell.ttf"), sub) +
@@ -259,8 +260,10 @@ def section(key, title, kanji, sub, seed):
     bw = 120 + len(title) * 34
     bd, bs = brush(bw, 82, seed)
     sheen, slash = topic_fx(bd, bw, 82, key)
-    style = fonts + TOPIC_CSS
-    body = ('<g transform="translate(40 66)"><path d="%s" fill="%s"/>%s'
+    rc, rs, ru = strip(1080, 1600, 150, seed, prefix="m")
+    style = fonts + font_face("Mono", os.path.join(SRC, "IPAGothic.ttf"), ru) + TOPIC_CSS + rc
+    body = ('<g font-family="Mono,monospace" font-size="15" opacity=".45">%s</g>' % rs)
+    body += ('<g transform="translate(40 66)"><path d="%s" fill="%s"/>%s'
             '<path d="%s" stroke="%s" stroke-opacity=".25" stroke-width="1.4"/>%s</g>' % (bd, PAPER, sheen, bs, INK, slash))
     body += ('<text x="78" y="86" font-family="Sho,serif" font-size="46" fill="%s">%s</text>' % (INK, title))
     body += ('<g class="fl"><text x="%d" y="88" font-family="Yuji,serif" font-size="46" fill="%s">%s</text></g>' % (bw + 80, RED2, kanji))
@@ -271,12 +274,12 @@ def section(key, title, kanji, sub, seed):
 
 def tagline():
     w, h = 1600, 96
-    l1 = "侍  Application Engineer  ·  Reverse Engineering & Binary Analysis  ·  Security Research & Pentesting"
-    l2 = "Android | Windows | Linux  ·  Build. Break. Understand. Rebuild."
-    style = font_face("Can", os.path.join(SRC, "Cantarell.ttf"), l1 + l2) + font_face("Yuji", os.path.join(SRC, "YujiBoku.ttf"), "侍")
-    body = ('<text x="800" y="38" text-anchor="middle" font-family="Can,sans-serif" font-size="24" font-weight="700" fill="%s">%s</text>'
-            '<text x="800" y="78" text-anchor="middle" font-family="Can,sans-serif" font-size="20" letter-spacing="1" fill="%s">%s</text>'
-            % (H + "A78BFA", l1.replace("&", "&amp;"), MUTED, l2))
+    l1 = "// Application Engineer · Reverse Engineering & Binary Analysis · Security Research"
+    l2 = "Android | Windows | Linux  ·  build · break · understand · rebuild"
+    style = font_face("Mono", os.path.join(SRC, "IPAGothic.ttf"), l1 + l2) + font_face("Yuji", os.path.join(SRC, "YujiBoku.ttf"), "侍")
+    body = ('<text x="800" y="38" text-anchor="middle" font-family="Mono,monospace" font-size="22" fill="%s">%s</text>'
+            '<text x="800" y="78" text-anchor="middle" font-family="Mono,monospace" font-size="18" fill="%s">%s</text>'
+            % (H + "D8D8D8", l1.replace("&", "&amp;"), MUTED, l2))
     write("tagline.svg", w, h, style, body)
 
 

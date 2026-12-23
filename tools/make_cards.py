@@ -323,8 +323,11 @@ def group_card(i, title, sub):
             '<text class="b up" x="180" y="44" font-size="15" letter-spacing="3" style="fill:%s;animation-delay:.1s">0%d / 04</text>' % (MUTED, i + 1),
             topic_title(200, 98, title, 30, 50 + i, "g%d" % i),
             '<text class="b up" x="180" y="143" font-size="18" style="fill:%s;animation-delay:.3s">%s</text>' % (MUTED, esc(sub))]
+    from coderain import strip
+    rc, rs, ru = strip(1080, 1600, 150, 90 + i, prefix="m")
+    body.insert(0, '<g font-family="Mono,monospace" font-size="15" opacity=".45">%s</g>' % rs)
     write("card-group-%d.svg" % (i + 1), w, h, (title, sub + "0123456789/ ", KANJI[i]), "".join(body).replace(" up\"", "\""),
-          TOPIC_CSS + ".up{opacity:1!important;animation:none!important}", animate=True)
+          TOPIC_CSS + ".up{opacity:1!important;animation:none!important}" + rc + font_face("Mono", os.path.join(SRC, "IPAGothic.ttf"), ru), animate=True)
 
 
 def project_card(slug, name, desc, stack, cmd, seed):
