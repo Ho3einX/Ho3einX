@@ -112,5 +112,5 @@
 <p align="center">
   <a href="https://github.com/Ho3einX"><img src="https://img.shields.io/badge/GitHub-Ho3einX-0B0B0D?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
   <a href="mailto:cipherho3einx@gmail.com"><img src="https://img.shields.io/badge/Email-cipherho3einx-0B0B0D?style=for-the-badge&logo=gmail&logoColor=E01E2B" alt="Email" /></a>
-  <a href="https://t.me/MrYuXu"><img src="https://img.shields.io/badge/Telegram-MrYuXu-0B0B0D?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
+  <a href="https://t.me/OrSaku"><img src="https://img.shields.io/badge/Telegram-OrSaku-0B0B0D?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" /></a>
 </p>
