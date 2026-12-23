@@ -7,11 +7,8 @@
 <p>
   <img src="https://komarev.com/ghpvc/?username=Ho3einX&style=for-the-badge&color=C1121F&label=PROFILE+VIEWS" alt="Profile views" />
   <img src="https://img.shields.io/github/followers/Ho3einX?style=for-the-badge&color=6D28D9&labelColor=0B0B0D&logo=github&label=FOLLOWERS" alt="Followers" />
-  <img src="https://img.shields.io/badge/REPOS-22%2B-C1121F?style=for-the-badge&labelColor=0B0B0D&logo=git&logoColor=white" alt="Repositories" />
-  <img src="https://img.shields.io/badge/CODE%20IS%20MY%20KATANA-6D28D9?style=for-the-badge&labelColor=0B0B0D" alt="Code is my katana" />
 </p>
 
-<sub><i>静かに鍛え、正確に斬る。 · Train in silence. Strike with precision.</i></sub>
 
 </div>
 
@@ -21,19 +18,29 @@
 <p align="center">
 <a href="https://github.com/Ho3einX"><img src="assets/card-about.svg" width="100%" alt="Who I am: CipherX" /></a>
 </p>
-<p align="center">
-<a href="https://github.com/Ho3einX"><img src="assets/card-terminal.svg" width="100%" alt="profile.yml" /></a>
-</p>
 
 <br/>
 
 <p align="center"><img src="assets/section-arsenal.svg" width="100%" alt="Arsenal" /></p>
 <p align="center">
-<a href="https://github.com/Ho3einX"><img src="assets/card-arsenal.svg" width="100%" alt="Arsenal" /></a>
+  <img src="assets/label-languages.svg" height="40" alt="Languages" /><br/>
+  <img src="https://skillicons.dev/icons?i=python,rust,kotlin,java,dart,c,cpp,go,ts,js,php&theme=dark" alt="Languages" />
 </p>
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,rust,kotlin,java,dart,flutter,c,cpp,go,ts,js,php&theme=dark&perline=12" alt="Languages" /><br/>
-  <img src="https://skillicons.dev/icons?i=androidstudio,tauri,react,nodejs,docker,git,githubactions,linux,kali,windows,bash,vscode&theme=dark&perline=12" alt="Tools" />
+  <img src="assets/label-mobile.svg" height="40" alt="Mobile and desktop" /><br/>
+  <img src="https://skillicons.dev/icons?i=flutter,androidstudio,tauri&theme=dark" alt="Mobile and desktop" />
+</p>
+<p align="center">
+  <img src="assets/label-web.svg" height="40" alt="Web and backend" /><br/>
+  <img src="https://skillicons.dev/icons?i=react,nodejs,html,css&theme=dark" alt="Web and backend" />
+</p>
+<p align="center">
+  <img src="assets/label-systems.svg" height="40" alt="Systems and security" /><br/>
+  <img src="https://skillicons.dev/icons?i=linux,kali,windows,bash&theme=dark" alt="Systems and security" />
+</p>
+<p align="center">
+  <img src="assets/label-tools.svg" height="40" alt="Tools and DevOps" /><br/>
+  <img src="https://skillicons.dev/icons?i=docker,git,githubactions,vscode&theme=dark" alt="Tools and DevOps" />
 </p>
 
 <br/>
@@ -97,9 +104,6 @@
   <a href="https://github.com/Ho3einX"><img height="180" src="https://github-readme-stats.vercel.app/api/top-langs/?username=Ho3einX&layout=compact&hide_border=true&langs_count=8&bg_color=0B0B0D&title_color=A78BFA&text_color=D8D4CC&border_radius=16" alt="Top languages" /></a>
 </p>
 <p align="center">
-  <img width="100%" src="https://streak-stats.demolab.com?user=Ho3einX&hide_border=true&border_radius=16&background=0B0B0D&ring=7C3AED&fire=E01E2B&currStreakLabel=A78BFA&sideLabels=D8D4CC&currStreakNum=F2EFE8&sideNums=F2EFE8&dates=8D8891&stroke=2E1065" alt="Contribution streak" />
-</p>
-<p align="center">
   <img width="100%" src="https://raw.githubusercontent.com/Ho3einX/Ho3einX/output/snake-dark.svg" alt="Contribution snake" />
 </p>
 
@@ -109,8 +113,4 @@
 <p align="center">
 <a href="https://github.com/Ho3einX"><img src="assets/card-contact.svg" width="100%" alt="Contact" /></a>
 </p>
-<p align="center">
-  <a href="https://github.com/Ho3einX"><img src="https://img.shields.io/badge/GitHub-Ho3einX-0B0B0D?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" /></a>
-  <a href="mailto:cipherho3einx@gmail.com"><img src="https://img.shields.io/badge/Email-cipherho3einx-0B0B0D?style=for-the-badge&logo=gmail&logoColor=E01E2B" alt="Email" /></a>
-  <a href="https://t.me/OrSaku"><img src="https://img.shields.io/badge/Telegram-OrSaku-0B0B0D?style=for-the-badge&logo=telegram&logoColor=A78BFA" alt="Telegram" /></a>
-</p>
+

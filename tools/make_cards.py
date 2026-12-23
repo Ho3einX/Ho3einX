@@ -160,7 +160,7 @@ def write(name, w, h, fonts_text, body, extra_css="", animate=False):
 
 
 def about():
-    w, h = 1600, 640
+    w, h = 1600, 580
     intro = ("I'm CipherX, a software engineer who lives on both sides of the blade: I build applications "
              "and break them open to see how they really work. I move from the application layer down to "
              "protocols, binaries and memory, then turn what I learn into clean, typed, documented tools.")
@@ -172,16 +172,15 @@ def about():
                                      "Mobile app analysis (APK, Smali, native)", "Anti debug & anti tamper concepts"])]
     img, iw = cutout("jin", 600)
     body, can = [], intro
-    body.append(tag(64, 58, "WHO I AM"))
-    body.append(ink(100, 162, "CipherX", 56, 11))
-    body.append('<text class="k up" x="%d" y="160" font-size="44" style="fill:%s;animation-delay:.3s">侍</text>' % (100 + text_width("CipherX", 56, SHO) + 60, RED))
-    y = 222
-    for i, line in enumerate(wrap(intro, 22, 760)):
+    body.append(ink(100, 112, "CipherX", 56, 11))
+    body.append('<text class="k up" x="%d" y="110" font-size="44" style="fill:%s;animation-delay:.3s">侍</text>' % (100 + text_width("CipherX", 56, SHO) + 60, RED))
+    y = 172
+    for i, line in enumerate(wrap(intro, 22, 1360)):
         body.append('<text class="b up" x="64" y="%d" font-size="22" style="animation-delay:%.2fs">%s</text>' % (y, .4 + i * .12, esc(line)))
         y += 36
     y += 26
     for c, (head, items) in enumerate(cols):
-        x = 64 + c * 430
+        x = 64 + c * 720
         d0 = 1.0 + c * .25
         body.append('<g class="up" style="animation-delay:%.2fs"><rect x="%d" y="%d" width="4" height="22" rx="2" fill="%s"/>'
                     '<text class="t" x="%d" y="%d" font-size="21" letter-spacing="1.5">%s</text></g>' % (d0, x, y - 19, (RED, VIO)[c], x + 16, y, esc(head)))
@@ -194,7 +193,7 @@ def about():
             can += item
     moon = enso(1330, 300, 220, RED)
     pcss, pshapes = "", ""
-    art = '<g clip-path="url(\x23cl)">%s<g class="float"><image href="%s" x="%.0f" y="%d" width="%.0f" height="600"/></g>%s</g>' % (moon, img, 1600 - iw + 30, 40, iw, pshapes)
+    art = ""
     write("card-about.svg", w, h, ("CipherX" + can.upper(), can + "WHO I AM", "侍"), art + "".join(body), pcss)
 
 
@@ -231,7 +230,7 @@ def terminal():
 
 
 def expertise():
-    w, h = 1600, 640
+    w, h = 1600, 552
     tiles = [("Binary analysis", "Native binaries, Windows PE internals, static & dynamic analysis", "解"),
              ("Low level", "x86 / x64 assembly, memory analysis, debugging", "心"),
              ("Reverse engineering", "Ghidra, x64dbg, binary patching, app modification", "刀"),
@@ -239,13 +238,12 @@ def expertise():
              ("Application security", "Web pentesting, vulnerability research, secure architecture", "武"),
              ("Game research", "Game internals, anti debug & anti tamper concepts", "戦")]
     img, iw = cutout("katana", 600)
-    body = ['<g clip-path="url(\x23cl)" opacity=".5"><g class="float"><image href="%s" x="%.0f" y="20" width="%.0f" height="600"/></g></g>' % (img, w - iw - 30, iw)]
-    body.append(tag(64, 50, "EXPERTISE"))
-    tw, th, gap = 452, 230, 26
+    body = []
+    tw, th, gap = 474, 230, 26
     can, sho, yuji = "EXPERTISE", "", ""
     for i, (title, desc, kan) in enumerate(tiles):
         x = 64 + (i % 3) * (tw + gap)
-        y = 112 + (i // 3) * (th + gap)
+        y = 30 + (i // 3) * (th + gap)
         d = .2 + i * .15
         sho += title
         can += desc
@@ -355,29 +353,43 @@ def project_card(slug, name, desc, stack, cmd, seed):
 
 
 def contact():
-    w, h = 1600, 420
+    w, h = 1600, 360
     img, iw = cutout("shadow", 400)
     rows = [("GitHub", "github.com/Ho3einX"), ("Email", "cipherho3einx@gmail.com"), ("Telegram", "@OrSaku")]
-    body = ['<g clip-path="url(\x23cl)">%s'
-            '<g class="float"><image href="%s" x="%.0f" y="20" width="%.0f" height="400"/></g></g>' % (enso(1330, 230, 180, RED), img, w - iw - 60, iw),
-            tag(64, 50, "CONTACT"),
-            ink(96, 148, "Let's build something sharp", 42, 77),
-            '<text class="b up" x="64" y="206" font-size="21" style="fill:%s;animation-delay:.2s">Open to collaboration on SDKs, reverse engineering research and security reviews.</text>' % MUTED]
+    body = [
+            ink(96, 88, "Let's build something sharp", 42, 77),
+            '<text class="b up" x="64" y="146" font-size="21" style="fill:%s;animation-delay:.2s">Open to collaboration on SDKs, reverse engineering research and security reviews.</text>' % MUTED]
     can = "CONTACT Open to collaboration on SDKs, reverse engineering research and security reviews."
     for i, (k, v) in enumerate(rows):
-        x = 64 + i * 330
+        x = 64 + i * 490
         can += k + v
-        body.append('<g class="up" style="animation-delay:%.2fs"><rect x="%d" y="238" width="310" height="104" rx="18" fill="none" stroke="%s" stroke-opacity=".35"/>'
-                    '<text class="b" x="%d" y="276" font-size="15" letter-spacing="2" style="fill:%s">%s</text>'
-                    '<text class="b" x="%d" y="314" font-size="20" style="fill:%s">%s</text></g>'
+        body.append('<g class="up" style="animation-delay:%.2fs"><rect x="%d" y="190" width="470" height="104" rx="18" fill="none" stroke="%s" stroke-opacity=".35"/>'
+                    '<text class="b" x="%d" y="228" font-size="15" letter-spacing="2" style="fill:%s">%s</text>'
+                    '<text class="b" x="%d" y="266" font-size="20" style="fill:%s">%s</text></g>'
                     % (.35 + i * .15, x, LINE, x + 24, (RED, VIO_L, RED)[i], k.upper(), x + 24, PAPER, esc(v)))
     write("card-contact.svg", w, h, ("Let's build something sharp", can + can.upper(), ""), "".join(body))
 
 
+LABELS = [("languages", "LANGUAGES"), ("mobile", "MOBILE & DESKTOP"), ("web", "WEB & BACKEND"),
+          ("systems", "SYSTEMS & SECURITY"), ("tools", "TOOLS & DEVOPS")]
+
+
+def label(i, key, text):
+    w, h = 520, 44
+    tw = text_width(text, 18)
+    x = (w - tw) / 2
+    col = (RED, VIO_L)[i % 2]
+    body = ('<rect x="%.0f" y="12" width="4" height="22" rx="2" fill="%s"/>'
+            '<text class="b" x="%.0f" y="30" font-size="18" letter-spacing="3" style="fill:%s">%s</text>'
+            % (x - 22, col, x, TEXT, esc(text)))
+    write("label-%s.svg" % key, w, h, ("x", text, ""), body)
+
+
 if __name__ == "__main__":
+    for i, (key, text) in enumerate(LABELS):
+        label(i, key, text)
     about()
-    terminal()
-    arsenal()
+
     expertise()
     for i, (title, sub, items) in enumerate(PROJECTS):
         group_card(i, title, sub)
