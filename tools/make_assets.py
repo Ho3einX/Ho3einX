@@ -87,6 +87,27 @@ def brush(w, h, seed, taper=True):
     return d, " ".join(scratches)
 
 
+VIOLET = H + "7C3AED"
+TOPIC_CSS = (
+    "@keyframes sw{0%{transform:translateX(-220px)}70%,100%{transform:translateX(var(--bw))}}"
+    ".sw{animation:sw 4.8s cubic-bezier(.6,0,.3,1) infinite}"
+    "@keyframes sl{0%{stroke-dashoffset:var(--sl)}40%,62%{stroke-dashoffset:0}100%{stroke-dashoffset:calc(var(--sl) * -1)}}"
+    ".sl{animation:sl 4.8s ease-in-out infinite}"
+    "@keyframes fl{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}.fl{animation:fl 4.8s ease-in-out infinite}")
+
+
+def topic_fx(bd, bw, bh, uid):
+    """Readable topic motion: a red sheen across the brush and a blade slash under it. Text never fades."""
+    sheen = ('<clipPath id="bc%s"><path d="%s"/></clipPath><g clip-path="url(%sbc%s)"><g class="sw" style="--bw:%dpx">'
+             '<rect x="0" y="%d" width="70" height="%d" fill="%s" fill-opacity=".28" transform="skewX(-24)"/>'
+             '<rect x="84" y="%d" width="18" height="%d" fill="%s" fill-opacity=".22" transform="skewX(-24)"/></g></g>'
+             % (uid, bd, H, uid, bw + 220, -bh, bh * 2, RED2, -bh, bh * 2, VIOLET))
+    ln = bw * .9
+    slash = ('<path class="sl" style="--sl:%.0f;stroke-dasharray:%.0f" d="M 10 %.0f L %.0f %.0f" stroke="%s" stroke-width="3" '
+             'stroke-linecap="round" fill="none"/>' % (ln, ln, bh / 2 + 9, ln + 10, bh / 2 + 4, RED2))
+    return sheen, slash
+
+
 def particles(n, w, h, seed, color, size=(1.2, 3.2), dur=(9, 18), wind=(-220, -60), cls="sn", leaf=False):
     rnd = random.Random(seed)
     css, shapes = [], []
@@ -128,7 +149,7 @@ def hero():
     fonts = (font_face("Sho", os.path.join(SRC, "Shojumaru.ttf"), title) +
              font_face("Can", os.path.join(SRC, "Cantarell.ttf"), "".join(items) + small) +
              font_face("Yuji", os.path.join(SRC, "YujiBoku.ttf"), "侍"))
-    pcss, pshapes = particles(46, w, h, 5, PAPER, (1.0, 2.8), (10, 20), (-260, -90))
+    pcss, pshapes = "", ""
     x0, y0, step = 92, 430, 72
     bd, bs = brush(560, 52, 21)
     n = len(items)
@@ -157,12 +178,8 @@ def hero():
     key_t[-1] = 1
     anim = ('<animateTransform attributeName="transform" type="translate" dur="%.2fs" repeatCount="indefinite" '
             'keyTimes="%s" values="%s"/>' % (total, ";".join("%.4f" % k for k in key_t), ";".join(vals)))
-    style = fonts + pcss + (
-        "@keyframes kb{0%{transform:scale(1)}100%{transform:scale(1.06)}}"
-        ".bg{transform-origin:62% 40%;animation:kb 24s ease-in-out infinite alternate}"
-        "@keyframes in{0%{opacity:0;transform:translateX(-18px)}100%{opacity:1;transform:translateX(0)}}"
-        ".ti{animation:in 1.6s ease-out both}"
-        "@keyframes blink{0%,49%{opacity:1}50%,100%{opacity:0}}.bk{animation:blink 1.1s steps(1) infinite}"
+    anim = ""
+    style = fonts + (
         ".it{font-family:Can,'Segoe UI',sans-serif;font-size:30px;letter-spacing:1.5px}"
     )
     menu_light = "".join('<text class="it" x="%d" y="%d" fill="%s">%s</text>' % (x0 + 22, y0 + i * step + 11, PAPER, s)
@@ -176,7 +193,7 @@ def hero():
         '<stop offset="1" stop-color="%s" stop-opacity=".7"/></linearGradient>'
         '<clipPath id="frame"><rect width="%d" height="%d" rx="14"/></clipPath>'
         '<clipPath id="sel"><path transform="translate(%d %d)" d="%s">%s</path></clipPath></defs>'
-        % (INK, INK, INK, INK, INK, w, h, x0, y0, bd, anim.replace("<animateTransform", '<animateTransform additive="sum"'))
+        % (INK, INK, INK, INK, INK, w, h, x0, y0, bd, anim)
     )
     body += '<g clip-path="url(%sframe)">' % H
     body += '<image class="bg" href="%s" xlink:href="%s" width="%d" height="%d" preserveAspectRatio="xMidYMid slice"/>' % (img, img, w, h)
@@ -241,17 +258,26 @@ def section(key, title, kanji, sub, seed):
              font_face("Yuji", os.path.join(SRC, "YujiBoku.ttf"), kanji))
     bw = 120 + len(title) * 34
     bd, bs = brush(bw, 82, seed)
-    style = fonts + (
-        "@keyframes paint{0%{transform:scaleX(0)}18%,88%{transform:scaleX(1)}100%{transform:scaleX(1);opacity:0}}"
-        ".pt{transform-origin:0 0;transform-box:fill-box;animation:paint 7s cubic-bezier(.7,0,.2,1) infinite}"
-        "@keyframes ink{0%,10%{opacity:0}24%,90%{opacity:1}100%{opacity:0}}.ik{animation:ink 7s infinite}")
-    body = ('<g transform="translate(40 66)"><path class="pt" d="%s" fill="%s"/>'
-            '<path class="pt" d="%s" stroke="%s" stroke-opacity=".25" stroke-width="1.4"/></g>' % (bd, PAPER, bs, INK))
-    body += ('<text class="ik" x="78" y="86" font-family="Sho,serif" font-size="46" fill="%s">%s</text>' % (INK, title))
-    body += ('<text x="%d" y="88" font-family="Yuji,serif" font-size="46" fill="%s">%s</text>' % (bw + 80, RED2, kanji))
+    sheen, slash = topic_fx(bd, bw, 82, key)
+    style = fonts + TOPIC_CSS
+    body = ('<g transform="translate(40 66)"><path d="%s" fill="%s"/>%s'
+            '<path d="%s" stroke="%s" stroke-opacity=".25" stroke-width="1.4"/>%s</g>' % (bd, PAPER, sheen, bs, INK, slash))
+    body += ('<text x="78" y="86" font-family="Sho,serif" font-size="46" fill="%s">%s</text>' % (INK, title))
+    body += ('<g class="fl"><text x="%d" y="88" font-family="Yuji,serif" font-size="46" fill="%s">%s</text></g>' % (bw + 80, RED2, kanji))
     body += ('<text x="%d" y="88" font-family="Can,sans-serif" font-size="20" letter-spacing="4" fill="%s">%s</text>'
              % (bw + 80 + 60 * len(kanji), MUTED, sub.replace("&", "&amp;")))
     write("section-%s.svg" % key, w, h, style, body)
+
+
+def tagline():
+    w, h = 1600, 96
+    l1 = "侍  Application Engineer  ·  Reverse Engineering & Binary Analysis  ·  Security Research & Pentesting"
+    l2 = "Android | Windows | Linux  ·  Build. Break. Understand. Rebuild."
+    style = font_face("Can", os.path.join(SRC, "Cantarell.ttf"), l1 + l2) + font_face("Yuji", os.path.join(SRC, "YujiBoku.ttf"), "侍")
+    body = ('<text x="800" y="38" text-anchor="middle" font-family="Can,sans-serif" font-size="24" font-weight="700" fill="%s">%s</text>'
+            '<text x="800" y="78" text-anchor="middle" font-family="Can,sans-serif" font-size="20" letter-spacing="1" fill="%s">%s</text>'
+            % (H + "A78BFA", l1.replace("&", "&amp;"), MUTED, l2))
+    write("tagline.svg", w, h, style, body)
 
 
 SECTIONS = [

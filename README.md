@@ -2,7 +2,7 @@
 
 <a href="https://github.com/Ho3einX"><img src="assets/hero.svg" width="100%" alt="CipherX" /></a>
 
-<a href="https://github.com/Ho3einX"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=700&size=20&duration=2800&pause=900&color=A78BFA&center=true&vCenter=true&width=820&lines=%E4%BE%8D+Application+Engineer;Reverse+Engineering+%26+Binary+Analysis;Security+Research+%26+Pentesting;Android+%7C+Windows+%7C+Linux;Build.+Break.+Understand.+Rebuild." alt="Typing tagline" /></a>
+<a href="https://github.com/Ho3einX"><img src="assets/tagline.svg" width="100%" alt="Application engineer, reverse engineer, security researcher" /></a>
 
 <p>
   <img src="https://komarev.com/ghpvc/?username=Ho3einX&style=for-the-badge&color=C1121F&label=PROFILE+VIEWS" alt="Profile views" />

@@ -12,7 +12,7 @@ import random
 
 from PIL import Image, ImageFont
 
-from make_assets import font_face, particles, brush, SRC, OUT, H
+from make_assets import font_face, particles, brush, topic_fx, TOPIC_CSS, SRC, OUT, H
 
 CUT = os.path.join(SRC, "cutouts")
 SHO = os.path.join(SRC, "Shojumaru.ttf")
@@ -110,6 +110,17 @@ def ink(x, y, text, size, seed, delay=0.0):
             '<path class="pt" d="%s" stroke="%s" stroke-opacity=".25" stroke-width="1.4" style="animation-delay:%.2fs"/></g>'
             '<text class="ik" x="%.0f" y="%.0f" font-family="Sho,serif" font-size="%d" fill="%s" style="animation-delay:%.2fs">%s</text></g>'
             % (delay, x - size * .8, y - size * .36, d, PAPER, delay, sc, INK, delay, x, y, size, INK, delay, esc(text)))
+
+
+def topic_title(x, y, text, size, seed, uid):
+    tw = text_width(text, size, SHO)
+    bh = size * 1.75
+    bw = tw + size * 2.8
+    d, sc = brush(bw, bh, seed)
+    sheen, slash = topic_fx(d, bw, bh, uid)
+    return ('<g transform="translate(%.0f %.0f)"><path d="%s" fill="%s"/>%s<path d="%s" stroke="%s" stroke-opacity=".25" stroke-width="1.4"/>%s</g>'
+            '<text x="%.0f" y="%.0f" font-family="Sho,serif" font-size="%d" fill="%s">%s</text>'
+            % (x - size * .8, y - size * .36, d, PAPER, sheen, sc, INK, slash, x, y, size, INK, esc(text)))
 
 
 def enso(cx, cy, r, col, delay=0.0):
@@ -310,11 +321,12 @@ KANJI = ["道", "技", "忍", "武"]
 
 def group_card(i, title, sub):
     w, h = 1600, 150
-    body = ['<text class="k up" x="70" y="108" font-size="78" style="fill:%s">%s</text>' % ((RED, VIO_L)[i % 2], KANJI[i]),
+    body = ['<g class="fl"><text class="k" x="70" y="108" font-size="78" style="fill:%s">%s</text></g>' % ((RED, VIO_L)[i % 2], KANJI[i]),
             '<text class="b up" x="180" y="44" font-size="15" letter-spacing="3" style="fill:%s;animation-delay:.1s">0%d / 04</text>' % (MUTED, i + 1),
-            ink(200, 98, title, 30, 50 + i, .2),
-            '<text class="b up" x="180" y="138" font-size="18" style="fill:%s;animation-delay:.3s">%s</text>' % (MUTED, esc(sub))]
-    write("card-group-%d.svg" % (i + 1), w, h, (title, sub + "0123456789/ ", KANJI[i]), "".join(body), animate=True)
+            topic_title(200, 98, title, 30, 50 + i, "g%d" % i),
+            '<text class="b up" x="180" y="143" font-size="18" style="fill:%s;animation-delay:.3s">%s</text>' % (MUTED, esc(sub))]
+    write("card-group-%d.svg" % (i + 1), w, h, (title, sub + "0123456789/ ", KANJI[i]), "".join(body).replace(" up\"", "\""),
+          TOPIC_CSS + ".up{opacity:1!important;animation:none!important}", animate=True)
 
 
 def project_card(slug, name, desc, stack, cmd, seed):
